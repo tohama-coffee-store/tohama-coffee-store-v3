@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Typography & Arabic Script Rules
+   Note: Never apply non-zero letter-spacing to Arabic text to preserve ligatures.
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 3vw, var(--text-4xl));
+  font-weight: var(--weight-extrabold);
+}
+
+h2 {
+  font-size: clamp(1.375rem, 2.2vw, var(--text-3xl));
+}
+
+h3 {
+  font-size: clamp(1.125rem, 1.5vw, var(--text-2xl));
+}
+
+h4 {
+  font-size: var(--text-xl);
+}
+
+h5 {
+  font-size: var(--text-lg);
+}
+
+h6 {
+  font-size: var(--text-base);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+}
+
+.font-latin {
+  font-family: var(--font-latin);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-2xs {
+  font-size: var(--text-2xs);
+}
+
+.text-xs {
+  font-size: var(--text-xs);
+}
+
+.text-sm {
+  font-size: var(--text-sm);
+}
+
+.text-base {
+  font-size: var(--text-base);
+}
+
+.text-lg {
+  font-size: var(--text-lg);
+}
+
+.text-xl {
+  font-size: var(--text-xl);
+}
+
+.text-2xl {
+  font-size: var(--text-2xl);
+}
+
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+.text-secondary {
+  color: var(--color-text-secondary);
+}
+
+.text-accent {
+  color: var(--color-text-accent);
+}
+
+.text-gold {
+  color: var(--color-text-gold);
+}

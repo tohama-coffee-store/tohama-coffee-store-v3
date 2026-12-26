@@ -1,0 +1,83 @@
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-logo__emblem {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 6px rgba(140, 98, 57, 0.14));
+}
+
+.brand-logo--sm .brand-logo__emblem {
+  width: 36px;
+  height: 36px;
+}
+
+.brand-logo--lg .brand-logo__emblem {
+  width: 60px;
+  height: 60px;
+}
+
+.brand-logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-logo__ar {
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: var(--weight-extrabold);
+  color: var(--color-brown-700);
+  letter-spacing: 0;
+}
+
+.brand-logo--sm .brand-logo__ar {
+  font-size: 1.125rem;
+}
+
+.brand-logo--lg .brand-logo__ar {
+  font-size: 1.75rem;
+}
+
+.brand-logo__sub {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: 2px;
+}
+
+.brand-logo__en {
+  font-family: var(--font-latin);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-gold-700);
+  letter-spacing: 0.08em;
+}
+
+.brand-logo--lg .brand-logo__en {
+  font-size: 0.8125rem;
+}
+
+.brand-logo__since {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-brown-500);
+  padding-inline-start: var(--space-2);
+  border-inline-start: 1px solid var(--color-border-gold);
+}
+
+.brand-logo__tagline {
+  margin-block-start: 4px;
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+}

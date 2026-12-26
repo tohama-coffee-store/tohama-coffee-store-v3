@@ -1,0 +1,148 @@
+/* ==========================================================================
+   بن تهامة – TOHAMA COFFEE | Design System Tokens
+   Identity: White, Creamy, Beige, Light Gold, Warm Brown
+   Rule: No black backgrounds, no large dark brown blocks.
+   ========================================================================== */
+
+:root {
+  /* --- Surface & Background Palette --- */
+  --color-bg-page: #FFFDF9;          /* Warm Ivory White - primary canvas */
+  --color-bg-surface: #FFFFFF;       /* Pure White - cards, header, modals */
+  --color-bg-cream: #FAF4EA;         /* Soft Cream - bands & subtle highlights */
+  --color-bg-cream-hover: #F5ECDC;   /* Soft Cream hover state */
+  --color-bg-beige: #F3E9D8;         /* Warm Sand Beige - category bar, footer */
+  --color-bg-beige-deep: #EADBC4;    /* Deeper Beige - dividers, subtle pills */
+
+  /* --- Light Gold Spectrum --- */
+  --color-gold-50: #FEFAEE;
+  --color-gold-100: #FBF3DC;         /* Champagne gold tint */
+  --color-gold-200: #F5E3B3;
+  --color-gold-300: #E8C97E;         /* Light honey gold - primary CTA fill */
+  --color-gold-400: #DAB356;
+  --color-gold-500: #C89B3C;         /* Signature Tohama light gold */
+  --color-gold-600: #B38528;         /* Hover / active gold */
+  --color-gold-700: #8F681B;
+
+  /* --- Warm Brown Spectrum (Text, Icons, Accents — NOT large dark blocks) --- */
+  --color-brown-100: #EFE4D6;
+  --color-brown-200: #DFCAAE;
+  --color-brown-300: #C7A98B;        /* Soft latte accent */
+  --color-brown-400: #A9835E;
+  --color-brown-500: #8C6239;        /* Warm caramel brown */
+  --color-brown-600: #6F4A28;        /* Warm roasted brown (buttons/headings) */
+  --color-brown-700: #4F3319;        /* Deep warm ink brown */
+  --color-brown-800: #3D2817;        /* Primary readable text (replaces black) */
+
+  /* --- Semantic Text Colors --- */
+  --color-text-primary: var(--color-brown-800);
+  --color-text-secondary: #6B5038;
+  --color-text-muted: #8E755D;
+  --color-text-accent: var(--color-brown-600);
+  --color-text-gold: var(--color-gold-700);
+  --color-text-on-gold: var(--color-brown-800);
+  --color-text-on-brown: #FFFDF9;
+
+  /* --- Borders & Dividers --- */
+  --color-border-subtle: #EFE6D8;
+  --color-border-default: #E2D3BC;
+  --color-border-strong: #CEB89A;
+  --color-border-gold: #E4C578;
+  --color-border-focus: var(--color-gold-500);
+
+  /* --- Semantic Status Colors --- */
+  --color-success: #2E7D4F;
+  --color-success-bg: #ECF7F0;
+  --color-success-border: #B7DFC6;
+
+  --color-warning: #A86A10;
+  --color-warning-bg: #FDF4E3;
+  --color-warning-border: #F0D49B;
+
+  --color-danger: #B43838;
+  --color-danger-bg: #FCEEEE;
+  --color-danger-border: #F0BEBE;
+
+  --color-info: #2F6489;
+  --color-info-bg: #EDF5FA;
+  --color-info-border: #B9D7EA;
+
+  /* --- Typography --- */
+  --font-sans: 'Cairo', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+  --font-display: 'Amiri', 'Cairo', serif;
+  --font-latin: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+
+  /* Type Scale */
+  --text-2xs: 0.6875rem;   /* 11px */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.25rem;      /* 20px */
+  --text-2xl: 1.5rem;      /* 24px */
+  --text-3xl: 1.875rem;    /* 30px */
+  --text-4xl: 2.375rem;    /* 38px */
+
+  /* Arabic-calibrated Line Heights */
+  --leading-tight: 1.35;
+  --leading-snug: 1.5;
+  --leading-normal: 1.65;
+  --leading-relaxed: 1.85;
+
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* --- Spacing Scale (4px base) --- */
+  --space-0: 0;
+  --space-1: 0.25rem;      /* 4px */
+  --space-2: 0.5rem;       /* 8px */
+  --space-3: 0.75rem;      /* 12px */
+  --space-4: 1rem;         /* 16px */
+  --space-5: 1.25rem;      /* 20px */
+  --space-6: 1.5rem;       /* 24px */
+  --space-8: 2rem;         /* 32px */
+  --space-10: 2.5rem;      /* 40px */
+  --space-12: 3rem;        /* 48px */
+  --space-16: 4rem;        /* 64px */
+  --space-20: 5rem;        /* 80px */
+
+  /* --- Layout Metrics --- */
+  --container-max: 1440px;
+  --container-narrow: 1120px;
+  --header-height: 76px;
+  --subnav-height: 46px;
+
+  /* --- Border Radii --- */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* --- Warm Tinted Elevation Shadows (No harsh black shadows) --- */
+  --shadow-xs: 0 1px 2px rgba(79, 51, 25, 0.05);
+  --shadow-sm: 0 2px 8px rgba(79, 51, 25, 0.06);
+  --shadow-md: 0 6px 18px rgba(79, 51, 25, 0.08);
+  --shadow-lg: 0 12px 28px rgba(79, 51, 25, 0.1);
+  --shadow-gold: 0 4px 14px rgba(200, 155, 60, 0.22);
+
+  /* --- Z-Index Layers --- */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-dropdown: 40;
+  --z-header: 60;
+  --z-drawer: 80;
+  --z-modal: 100;
+  --z-toast: 120;
+
+  /* --- Motion & Transitions --- */
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-fast: 150ms var(--ease-standard);
+  --transition-base: 240ms var(--ease-standard);
+  --transition-smooth: 350ms var(--ease-standard);
+}

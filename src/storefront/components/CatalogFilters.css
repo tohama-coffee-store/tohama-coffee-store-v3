@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Catalog Filters Sidebar & Responsive Panel
+   ========================================================================== */
+
+.catalog-filters {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  box-shadow: var(--shadow-xs);
+}
+
+.catalog-filters__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.catalog-filters__title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-brown-700);
+}
+
+.catalog-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.catalog-filter-group:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.catalog-filter-group__label {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+}
+
+.catalog-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.catalog-cat-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0.45rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.catalog-cat-link--child {
+  padding-inline-start: 1.45rem;
+  font-size: var(--text-xs);
+}
+
+.catalog-cat-count {
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.catalog-cat-link:hover {
+  background-color: var(--color-bg-cream);
+  color: var(--color-brown-700);
+}
+
+.catalog-cat-link--active {
+  background-color: var(--color-gold-100);
+  color: var(--color-brown-800);
+  font-weight: var(--weight-bold);
+  border: 1px solid var(--color-border-gold);
+}
+
+.catalog-price-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.catalog-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.catalog-check input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-brown-600);
+  cursor: pointer;
+}

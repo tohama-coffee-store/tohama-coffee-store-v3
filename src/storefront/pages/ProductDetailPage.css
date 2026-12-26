@@ -1,0 +1,360 @@
+/* ==========================================================================
+   Product Detail Page Styles (Amazon-inspired clarity + Responsive RTL)
+   ========================================================================== */
+
+.pdp-shell {
+  padding-block: var(--space-6) var(--space-12);
+}
+
+.pdp-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-block-end: var(--space-3);
+}
+
+.pdp-breadcrumbs a:hover {
+  color: var(--color-brown-700);
+  text-decoration: underline;
+}
+
+.pdp-notice {
+  background-color: var(--color-gold-50);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-brown-700);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pdp-trust-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-cream);
+  border: 1px solid var(--color-border-subtle);
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.pdp-info-card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.pdp-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.pdp-price-box {
+  background-color: var(--color-bg-cream);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.pdp-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.pdp-price-current {
+  font-family: var(--font-sans);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-brown-700);
+  font-variant-numeric: tabular-nums;
+}
+
+.pdp-price-old {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Variant / Weight / Size Selector */
+.pdp-variants {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.pdp-variants__label {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+}
+
+.pdp-variants__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pdp-variant-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--space-2) var(--space-4);
+  min-width: 96px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-page);
+  border: 1.5px solid var(--color-border-default);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.pdp-variant-btn:hover:not(:disabled) {
+  border-color: var(--color-gold-400);
+  background-color: var(--color-bg-cream);
+}
+
+.pdp-variant-btn--active {
+  background-color: var(--color-gold-100);
+  border-color: var(--color-gold-500);
+  box-shadow: 0 0 0 2px rgba(200, 155, 60, 0.2);
+}
+
+.pdp-variant-btn__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-brown-800);
+}
+
+.pdp-variant-btn__price {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quantity + Primary Actions */
+.pdp-purchase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.pdp-qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-page);
+  overflow: hidden;
+}
+
+.pdp-qty__btn {
+  width: 40px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-brown-700);
+  transition: background-color var(--transition-fast);
+}
+
+.pdp-qty__btn:hover:not(:disabled) {
+  background-color: var(--color-bg-beige);
+}
+
+.pdp-qty__val {
+  min-width: 42px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.pdp-cta-main {
+  flex: 1 1 200px;
+  min-height: 46px;
+}
+
+.pdp-direct-buy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.pdp-buy-now-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 48px;
+  background: linear-gradient(135deg, #239b56 0%, #197a41 100%);
+  color: #ffffff;
+  border: 1.5px solid #e4c578;
+  box-shadow: 0 6px 16px rgba(25, 122, 65, 0.2);
+  font-weight: 800;
+  text-decoration: none;
+  transition:
+    background var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.pdp-buy-now-btn:hover {
+  background: linear-gradient(135deg, #27aa5f 0%, #1c8749 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(25, 122, 65, 0.28);
+}
+
+.pdp-direct-buy__hint {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-normal);
+}
+
+.pdp-direct-buy__error {
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-danger);
+  font-weight: var(--weight-semibold);
+}
+
+/* Specifications Table */
+.product-specs__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+.product-specs__row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-bg-cream);
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-border-subtle);
+  font-size: var(--text-sm);
+}
+
+.product-specs__term {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-bold);
+  color: var(--color-brown-700);
+}
+
+.product-specs__value {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Pre-DB Ready State Card */
+.pdp-ready-card {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Inline PDP Add-to-Cart Confirmation */
+.pdp-cart-toast {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-gold);
+  box-shadow: var(--shadow-xs);
+}
+
+.pdp-cart-toast.store-cart-toast--success {
+  border-color: var(--color-success-border);
+}
+
+.pdp-cart-toast.store-cart-toast--warning {
+  border-color: var(--color-warning-border);
+}
+
+.pdp-cart-toast.store-cart-toast--error {
+  border-color: var(--color-danger-border);
+}
+
+.pdp-cart-toast__content {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.pdp-cart-toast__icon {
+  flex-shrink: 0;
+  margin-block-start: 2px;
+}
+
+.pdp-cart-toast__text {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.pdp-cart-toast__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .product-specs__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .pdp-grid {
+    grid-template-columns: 1fr 1.05fr;
+  }
+}

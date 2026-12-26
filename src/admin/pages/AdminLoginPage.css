@@ -1,0 +1,180 @@
+/* ==========================================================================
+   Tohama Coffee Admin Auth & Gate Styles (RTL Warm Cream / Gold / Brown)
+   ========================================================================== */
+
+.admin-auth-shell {
+  min-height: 100vh;
+  background: linear-gradient(
+    145deg,
+    var(--color-bg-surface) 0%,
+    var(--color-bg-page) 48%,
+    var(--color-gold-50) 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.admin-auth-card {
+  width: 100%;
+  max-width: 480px;
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.admin-auth-card--wide {
+  max-width: 560px;
+}
+
+.admin-auth-brand {
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--space-2);
+}
+
+.admin-auth-card .badge {
+  align-self: center;
+}
+
+.admin-auth-card h1 {
+  font-size: var(--text-2xl);
+  color: var(--color-brown-700);
+}
+
+.admin-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-align: start;
+}
+
+.admin-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.admin-auth-field__label {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+}
+
+.admin-auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-auth-input-wrap .input-field--with-action {
+  padding-inline-end: 2.75rem;
+}
+
+.admin-auth-toggle-btn {
+  position: absolute;
+  inset-inline-end: 0.45rem;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.admin-auth-toggle-btn:hover {
+  background-color: var(--color-bg-cream);
+  color: var(--color-brown-600);
+}
+
+.admin-auth-alert {
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-xs);
+  line-height: var(--leading-relaxed);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: start;
+}
+
+.admin-auth-alert--danger {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger-border);
+}
+
+.admin-auth-alert--warning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+  border: 1px solid var(--color-warning-border);
+}
+
+.admin-auth-alert--gold {
+  background-color: var(--color-gold-50);
+  color: var(--color-brown-700);
+  border: 1px solid var(--color-border-gold);
+}
+
+.admin-auth-footer {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* Protected Admin Shell Bar */
+.admin-shell {
+  min-height: 100vh;
+  background-color: var(--color-bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  background-color: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border-gold);
+  box-shadow: var(--shadow-xs);
+  padding-block: var(--space-3);
+}
+
+.admin-topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.admin-topbar__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.admin-shell__main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .admin-auth-card {
+    padding: var(--space-8);
+  }
+}

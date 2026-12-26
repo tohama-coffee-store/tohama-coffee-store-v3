@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Storefront Layout Shell
+   ========================================================================== */
+
+.store-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-page);
+}
+
+.store-main {
+  flex: 1;
+}
+
+.store-action-notice {
+  background-color: var(--color-gold-50);
+  border-bottom: 1px solid var(--color-border-gold);
+  padding-block: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-brown-700);
+}
+
+.store-action-notice__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.store-cart-toast {
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--color-border-gold);
+  font-size: var(--text-sm);
+}
+
+.store-cart-toast--success {
+  background-color: var(--color-success-bg);
+  border-bottom-color: var(--color-success-border);
+  color: var(--color-success);
+}
+
+.store-cart-toast--warning {
+  background-color: var(--color-warning-bg);
+  border-bottom-color: var(--color-warning-border);
+  color: var(--color-warning);
+}
+
+.store-cart-toast--error {
+  background-color: var(--color-danger-bg);
+  border-bottom-color: var(--color-danger-border);
+  color: var(--color-danger);
+}
+
+.store-cart-toast__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
