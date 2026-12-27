@@ -17,7 +17,7 @@ import { AdminCategoriesPage } from '@admin/pages/AdminCategoriesPage';
  */
 export function AppRouter() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         {/* مسارات واجهة العملاء */}
         <Route element={<StorefrontLayout />}>
