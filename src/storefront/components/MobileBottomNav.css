@@ -1,0 +1,114 @@
+/* ==========================================================================
+   Fixed Mobile Bottom Navigation Bar (Warm Creamy/Gold Identity)
+   ========================================================================== */
+
+.mobile-bottom-nav {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  background-color: var(--color-bg-surface);
+  border-top: 1.5px solid var(--color-border-gold);
+  box-shadow: 0 -4px 16px rgba(79, 51, 25, 0.08);
+  padding-block: 0.32rem calc(0.32rem + env(safe-area-inset-bottom, 0px));
+  padding-inline: 0.25rem;
+}
+
+.mobile-bottom-nav__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.16rem;
+  min-height: 48px;
+  padding: 0.2rem 0.15rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.mobile-bottom-nav__item:hover {
+  background-color: var(--color-bg-cream);
+  color: var(--color-brown-700);
+}
+
+.mobile-bottom-nav__item--active {
+  color: var(--color-brown-800);
+  background-color: var(--color-gold-50);
+  font-weight: var(--weight-extrabold);
+}
+
+.mobile-bottom-nav__item--active::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -0.32rem;
+  inset-inline: 22%;
+  height: 2.5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gold-500);
+}
+
+.mobile-bottom-nav__icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-bottom-nav__badge {
+  position: absolute;
+  inset-block-start: -0.35rem;
+  inset-inline-start: -0.55rem;
+  min-width: 17px;
+  height: 17px;
+  padding-inline: 4px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-gold-300);
+  border: 1px solid var(--color-gold-500);
+  color: var(--color-brown-800);
+  font-size: 0.62rem;
+  font-weight: var(--weight-extrabold);
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.mobile-bottom-nav__soon {
+  position: absolute;
+  inset-block-start: -0.2rem;
+  inset-inline-start: -0.85rem;
+  padding: 0.04rem 0.26rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bg-beige);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-brown-600);
+  font-size: 0.48rem;
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  .mobile-bottom-nav {
+    display: none;
+  }
+}
+
+@media print {
+  .mobile-bottom-nav {
+    display: none;
+  }
+}

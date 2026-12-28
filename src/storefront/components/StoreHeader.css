@@ -3,10 +3,11 @@
    ========================================================================== */
 
 .store-topbar {
+  display: none;
   background-color: var(--color-bg-cream);
   border-bottom: 1px solid var(--color-border-subtle);
-  padding-block: 0.35rem;
-  font-size: var(--text-xs);
+  padding-block: 0.22rem;
+  font-size: var(--text-2xs);
   color: var(--color-text-secondary);
 }
 
@@ -60,22 +61,24 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding-block: var(--space-3);
+  gap: 0.35rem 0.5rem;
+  padding-block: 0.38rem;
 }
 
 .store-header__start {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.35rem;
+  min-width: 0;
 }
 
 .store-menu-trigger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
   border-radius: var(--radius-sm);
   background-color: var(--color-bg-cream);
   border: 1px solid var(--color-border-default);
@@ -88,13 +91,13 @@
   border-color: var(--color-gold-500);
 }
 
-/* Large Amazon-Inspired Search Bar */
+/* Compact Amazon-Inspired Search Bar */
 .store-search {
   order: 3;
   flex: 1 1 100%;
   display: flex;
   align-items: stretch;
-  min-height: 46px;
+  min-height: 38px;
   background-color: var(--color-bg-page);
   border: 1.5px solid var(--color-border-gold);
   border-radius: var(--radius-md);
@@ -128,10 +131,10 @@
 .store-search__input {
   flex: 1;
   min-width: 0;
-  padding: var(--space-2) var(--space-4);
+  padding: 0.35rem var(--space-3);
   border: 0;
   background: transparent;
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   color: var(--color-text-primary);
 }
 
@@ -171,15 +174,16 @@
 .store-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.28rem;
+  flex-shrink: 0;
 }
 
 .store-action-btn {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: 0.45rem 0.65rem;
+  gap: 0.25rem;
+  padding: 0.28rem 0.4rem;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   color: var(--color-text-primary);
@@ -297,10 +301,10 @@
 .store-nav__inner {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.4rem;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-block: 0.45rem;
+  padding-block: 0.3rem;
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
@@ -313,8 +317,8 @@
 .store-nav__all-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.85rem;
+  gap: 0.3rem;
+  padding: 0.28rem 0.65rem;
   border-radius: var(--radius-sm);
   background-color: var(--color-bg-surface);
   border: 1px solid var(--color-border-gold);
@@ -334,7 +338,7 @@
 .store-nav__list {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: 0.25rem;
 }
 
 .store-nav__list > li {
@@ -344,14 +348,15 @@
 .store-nav__item {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 0.75rem;
+  padding: 0.28rem 0.6rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
-  font-size: var(--text-sm);
+  font-size: 0.8125rem;
   font-weight: var(--weight-semibold);
   color: var(--color-brown-700);
   white-space: nowrap;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .store-nav__item:hover {
@@ -359,10 +364,34 @@
   color: var(--color-brown-600);
 }
 
+.store-nav__item--active {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-gold-500);
+  color: var(--color-brown-800);
+  font-weight: var(--weight-extrabold);
+  box-shadow: var(--shadow-xs);
+}
+
 .store-nav__item--offers {
   color: var(--color-gold-700);
   background-color: var(--color-gold-50);
   border: 1px solid var(--color-gold-200);
+}
+
+/* Mobile single-row compact top header */
+@media (max-width: 767px) {
+  .store-header__start .brand-logo__sub {
+    display: none;
+  }
+
+  .store-action-btn--soon .store-soon-pill {
+    position: absolute;
+    inset-block-start: -0.35rem;
+    inset-inline-start: -0.25rem;
+    padding: 0.04rem 0.26rem;
+    font-size: 0.5rem;
+    line-height: 1.1;
+  }
 }
 
 /* Tablet Breakpoint (>= 640px) */
@@ -373,6 +402,10 @@
 
   .store-search__scope {
     display: block;
+  }
+
+  .store-search__input {
+    font-size: var(--text-sm);
   }
 
   .store-search__btn-text {
@@ -393,41 +426,45 @@
 
 /* Desktop Breakpoint (>= 1024px) */
 @media (min-width: 1024px) {
+  .store-topbar {
+    display: block;
+  }
+
   .store-menu-trigger {
     display: none;
   }
 
   .store-header__main {
     flex-wrap: nowrap;
-    gap: var(--space-5);
+    gap: var(--space-4);
+    padding-block: 0.42rem;
   }
 
   .store-search {
     order: 0;
     flex: 1 1 auto;
-    max-width: 720px;
+    max-width: 680px;
   }
 
   .store-nav__inner {
-    overflow-x: visible;
-    flex-wrap: wrap;
-    gap: var(--space-1);
-    padding-block: 0.38rem;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+    padding-block: 0.3rem;
   }
 
   .store-nav__list {
     flex: 1 1 auto;
-    flex-wrap: wrap;
-    gap: 2px;
-    row-gap: 0.25rem;
+    flex-wrap: nowrap;
+    gap: 0.2rem;
   }
 
   .store-nav__all-btn {
-    padding: 0.32rem 0.65rem;
+    padding: 0.28rem 0.65rem;
   }
 
   .store-nav__item {
     font-size: 0.8125rem;
-    padding: 0.32rem 0.5rem;
+    padding: 0.28rem 0.55rem;
   }
 }

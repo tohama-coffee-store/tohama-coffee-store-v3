@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { CheckCircle2, AlertTriangle, X } from 'lucide-react';
 import { StoreHeader } from '@storefront/components/StoreHeader';
 import { StoreFooter } from '@storefront/components/StoreFooter';
+import { MobileBottomNav } from '@storefront/components/MobileBottomNav';
 import { WhatsAppFloatingButton } from '@storefront/components/WhatsAppFloatingButton';
 import { useCart } from '@storefront/context/CartContext';
 import { catalogService } from '@services/catalog/catalogService';
@@ -17,6 +18,7 @@ export function StorefrontLayout() {
   const { totalItems, feedback, clearFeedback } = useCart();
   const [actionBanner, setActionBanner] = useState('');
   const [categories, setCategories] = useState([]);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   useEffect(() => {
     if (typeof window === 'undefined' || typeof document === 'undefined') return undefined;
@@ -102,6 +104,8 @@ export function StorefrontLayout() {
         wishlistCount={0}
         onAccountClick={() => handleUnavailableFeatureNotice('account')}
         onWishlistClick={() => handleUnavailableFeatureNotice('wishlist')}
+        isDrawerOpen={isDrawerOpen}
+        onDrawerOpenChange={setIsDrawerOpen}
       />
 
       {feedback && !isInlinePdpFeedback && (
@@ -161,6 +165,11 @@ export function StorefrontLayout() {
       </main>
 
       <StoreFooter />
+      <MobileBottomNav
+        cartCount={totalItems}
+        onOpenCategories={() => setIsDrawerOpen(true)}
+        onAccountClick={() => handleUnavailableFeatureNotice('account')}
+      />
       <WhatsAppFloatingButton />
     </div>
   );

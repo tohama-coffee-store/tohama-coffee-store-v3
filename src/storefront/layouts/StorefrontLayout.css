@@ -9,6 +9,12 @@
   background-color: var(--color-bg-page);
 }
 
+@media (max-width: 767px) {
+  .store-shell {
+    padding-block-end: calc(4.35rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 .store-main {
   flex: 1;
 }

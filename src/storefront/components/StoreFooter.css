@@ -94,7 +94,7 @@
 .store-footer__bottom {
   background-color: var(--color-bg-beige);
   border-top: 1px solid var(--color-border-default);
-  padding-block: var(--space-4) 5rem;
+  padding-block: var(--space-4) 4.25rem;
   font-size: var(--text-xs);
   color: var(--color-text-secondary);
 }
@@ -107,7 +107,7 @@
   gap: var(--space-3);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .store-footer__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Search,
   User,
@@ -26,11 +26,29 @@ export function StoreHeader({
   onSearchSubmit,
   onAccountClick,
   onWishlistClick,
+  isDrawerOpen: controlledDrawerOpen,
+  onDrawerOpenChange,
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedScope, setSelectedScope] = useState('all');
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [internalDrawerOpen, setInternalDrawerOpen] = useState(false);
+
+  const isDrawerOpen =
+    typeof controlledDrawerOpen === 'boolean' ? controlledDrawerOpen : internalDrawerOpen;
+  const setDrawerOpen = (next) => {
+    if (typeof onDrawerOpenChange === 'function') {
+      onDrawerOpenChange(next);
+    } else {
+      setInternalDrawerOpen(next);
+    }
+  };
+
+  const pathname = location.pathname;
+  const searchParams = new URLSearchParams(location.search || '');
+  const isOffersActive = pathname === '/products' && searchParams.get('offers') === '1';
+  const isAllProductsActive = pathname === '/products' && !isOffersActive;
 
   const liveTopCategories = Array.isArray(categories) && categories.length > 0
     ? categories.filter((cat) => !cat.parent)
@@ -96,15 +114,15 @@ export function StoreHeader({
             <button
               type="button"
               className="store-menu-trigger"
-              onClick={() => setIsDrawerOpen(true)}
+              onClick={() => setDrawerOpen(true)}
               aria-label="فتح قائمة التصنيفات"
               aria-expanded={isDrawerOpen}
             >
-              <Menu size={20} />
+              <Menu size={18} />
             </button>
 
             <Link to="/" aria-label={BRAND.fullName}>
-              <BrandLogo size="md" showSince />
+              <BrandLogo size="sm" showSince />
             </Link>
           </div>
 
@@ -210,29 +228,48 @@ export function StoreHeader({
             <button
               type="button"
               className="store-nav__all-btn"
-              onClick={() => setIsDrawerOpen(true)}
+              onClick={() => setDrawerOpen(true)}
             >
-              <Menu size={15} aria-hidden="true" />
+              <Menu size={14} aria-hidden="true" />
               <span>كل الأقسام</span>
             </button>
 
             <ul className="store-nav__list">
               <li>
-                <Link to="/products" className="store-nav__item">
+                <Link
+                  to="/products"
+                  className={`store-nav__item ${
+                    isAllProductsActive ? 'store-nav__item--active' : ''
+                  }`}
+                  aria-current={isAllProductsActive ? 'page' : undefined}
+                >
                   جميع المنتجات
                 </Link>
               </li>
-              {navDepartments.map((dept) => (
-                <li key={dept.id}>
-                  <Link to={`/category/${dept.id}`} className="store-nav__item">
-                    {dept.label}
-                  </Link>
-                </li>
-              ))}
+              {navDepartments.map((dept) => {
+                const target = `/category/${dept.id}`;
+                const isActive = pathname === target;
+                return (
+                  <li key={dept.id}>
+                    <Link
+                      to={target}
+                      className={`store-nav__item ${
+                        isActive ? 'store-nav__item--active' : ''
+                      }`}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      {dept.label}
+                    </Link>
+                  </li>
+                );
+              })}
               <li>
                 <Link
                   to="/products?offers=1"
-                  className="store-nav__item store-nav__item--offers"
+                  className={`store-nav__item store-nav__item--offers ${
+                    isOffersActive ? 'store-nav__item--active' : ''
+                  }`}
+                  aria-current={isOffersActive ? 'page' : undefined}
                 >
                   العروض
                 </Link>
@@ -245,7 +282,7 @@ export function StoreHeader({
       {/* القائمة الجانبية للموبايل */}
       <MobileDrawer
         isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
+        onClose={() => setDrawerOpen(false)}
         categories={categories}
         cartCount={cartCount}
         wishlistCount={wishlistCount}
