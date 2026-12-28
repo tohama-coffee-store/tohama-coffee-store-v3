@@ -121,6 +121,35 @@ export function HomePage() {
         </div>
       )}
 
+      {/* القسم الافتتاحي (Hero Section) */}
+      <section id="hero" className="home-intro-hero home-section-anchor" aria-labelledby="home-intro-hero-title">
+        <div className="container">
+          <div className="home-intro-hero__card">
+            <div className="home-intro-hero__meta">
+              <span className="home-intro-hero__en" dir="ltr">TOHAMA COFFEE</span>
+              <span className="home-intro-hero__sep" aria-hidden="true" />
+              <span className="home-intro-hero__since">منذ 1999</span>
+            </div>
+
+            <h1 id="home-intro-hero-title" className="home-intro-hero__title">
+              بن تهامة
+            </h1>
+
+            <p className="home-intro-hero__tagline">
+              اسم لها تاريخ – تأسست منذ 1999
+            </p>
+
+            <span className="badge badge-gold home-intro-hero__badge">
+              محمصة ومتجر القهوة العربية والمختصة
+            </span>
+
+            <p className="home-intro-hero__desc">
+              اكتشف عالم بن تهامة للتوليفات الأصيلة والبن الصافي من أشهر المزارع العالمية، إلى جانب القهوة الفرنسية والمشروبات والأدوات النحاسية وأدوات القهوة المختصة في تجربة تسوق عربية متكاملة وسريعة.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* 1. المنتجات الأكثر مبيعًا */}
       <section id="bestsellers" className="home-products-top home-section-anchor">
         <div className="container">
