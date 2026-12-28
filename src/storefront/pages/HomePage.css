@@ -36,6 +36,34 @@
   box-shadow: var(--shadow-sm);
 }
 
+.home-intro-hero__brand-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+}
+
+.home-intro-hero__logo-inline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.home-intro-hero__logo-inline .brand-logo {
+  gap: 0;
+}
+
+.home-intro-hero__logo-inline .brand-logo__text {
+  display: none;
+}
+
+.home-intro-hero__logo-inline .brand-logo__emblem {
+  width: 34px;
+  height: 34px;
+  display: block;
+}
+
 .home-intro-hero__meta {
   display: inline-flex;
   align-items: center;
@@ -108,6 +136,15 @@
   .home-intro-hero__card {
     padding: var(--space-8) var(--space-8);
     gap: var(--space-3);
+  }
+
+  .home-intro-hero__brand-row {
+    gap: 0.7rem;
+  }
+
+  .home-intro-hero__logo-inline .brand-logo__emblem {
+    width: 42px;
+    height: 42px;
   }
 }
 

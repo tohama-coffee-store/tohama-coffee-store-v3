@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Coffee, AlertTriangle, RefreshCw } from 'lucide-react';
 import { catalogService } from '@services/catalog/catalogService';
+import { BrandLogo } from '@shared/components/BrandLogo';
 import { SectionHeader } from '@storefront/components/SectionHeader';
 import { ProductCard } from '@storefront/components/ProductCard';
 import { useCart } from '@storefront/context/CartContext';
@@ -131,9 +132,14 @@ export function HomePage() {
               <span className="home-intro-hero__since">منذ 1999</span>
             </div>
 
-            <h1 id="home-intro-hero-title" className="home-intro-hero__title">
-              بن تهامة
-            </h1>
+            <div className="home-intro-hero__brand-row">
+              <span className="home-intro-hero__logo-inline" aria-hidden="true">
+                <BrandLogo size="sm" showSince={false} />
+              </span>
+              <h1 id="home-intro-hero-title" className="home-intro-hero__title">
+                بن تهامة
+              </h1>
+            </div>
 
             <p className="home-intro-hero__tagline">
               اسم لها تاريخ – تأسست منذ 1999
