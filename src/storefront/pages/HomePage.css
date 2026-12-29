@@ -59,8 +59,8 @@
 }
 
 .home-intro-hero__logo-inline .brand-logo__emblem {
-  width: 34px;
-  height: 34px;
+  width: auto;
+  height: 44px;
   display: block;
 }
 
@@ -143,8 +143,8 @@
   }
 
   .home-intro-hero__logo-inline .brand-logo__emblem {
-    width: 42px;
-    height: 42px;
+    width: auto;
+    height: 54px;
   }
 }
 
